@@ -103,10 +103,8 @@ export const AlphabetGame = () => {
         }));
 
         const letter = generateNewLetter();
-        const textToSpeak = getLetterToSpeak(letter, settings.phonicsMode);
-        setTimeout(() => speak(textToSpeak, config.speechRate, settings.volume), 300);
-
-        if (settings.soundEffectsEnabled) {
+        const textToSpeak = getLetterToSpeak(letter, settings.phonicsMode, settings.enhancedClarity);
+        setTimeout(() => speak(textToSpeak, config.speechRate, settings.volume), 300); if (settings.soundEffectsEnabled) {
             playSound("woosh");
         }
     };
@@ -162,7 +160,7 @@ export const AlphabetGame = () => {
                     currentQuestion: prev.currentQuestion + 1,
                 }));
                 const nextLetter = generateNewLetter();
-                const textToSpeak = getLetterToSpeak(nextLetter, settings.phonicsMode);
+                const textToSpeak = getLetterToSpeak(nextLetter, settings.phonicsMode, settings.enhancedClarity);
                 speak(textToSpeak, config.speechRate, settings.volume);
             } else {
                 // Check for perfect round
@@ -176,7 +174,7 @@ export const AlphabetGame = () => {
 
     // Replay current letter
     const replayLetter = () => {
-        const textToSpeak = getLetterToSpeak(currentLetter, settings.phonicsMode);
+        const textToSpeak = getLetterToSpeak(currentLetter, settings.phonicsMode, settings.enhancedClarity);
         speak(textToSpeak, config.speechRate, settings.volume);
         if (settings.soundEffectsEnabled) {
             playSound("click");
@@ -208,7 +206,7 @@ export const AlphabetGame = () => {
         });
         setGameState("playing");
         const letter = generateNewLetter();
-        const textToSpeak = getLetterToSpeak(letter, settings.phonicsMode);
+        const textToSpeak = getLetterToSpeak(letter, settings.phonicsMode, settings.enhancedClarity);
         setTimeout(() => speak(textToSpeak, newSpeechRate, settings.volume), 300);
 
         if (settings.soundEffectsEnabled) {

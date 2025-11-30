@@ -223,9 +223,26 @@ export const SettingsDialog = ({
                             }
                         />
                     </div>
-                </div>
 
-                <div className="flex justify-end pt-4 border-t">
+                    {/* Enhanced Clarity */}
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <Label htmlFor="enhanced-clarity" className="text-base font-semibold">
+                                Enhanced Clarity Mode
+                            </Label>
+                            <p className="text-sm text-muted-foreground">
+                                Extra emphasis to distinguish similar letters (B/D, P/T)
+                            </p>
+                        </div>
+                        <Switch
+                            id="enhanced-clarity"
+                            checked={settings.enhancedClarity}
+                            onCheckedChange={(checked) =>
+                                updateSetting("enhancedClarity", checked)
+                            }
+                        />
+                    </div>
+                </div>                <div className="flex justify-end pt-4 border-t">
                     <Button onClick={onClose} size="lg" className="px-8">
                         Done
                     </Button>
