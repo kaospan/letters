@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import { GameScreen } from "./GameScreen";
 import { ResultsScreen } from "./ResultsScreen";
 import { WelcomeScreen } from "./WelcomeScreen";
+import { GameModeSelect } from "./GameModeSelect";
 import { SettingsDialog } from "./SettingsDialog";
 import { useSpeech } from "@/hooks/useSpeech";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { getLetterToSpeak } from "@/lib/phonics";
+import { getLetterToSpeak, getPhonicsData } from "@/lib/phonics";
 import {
     DEFAULT_SETTINGS,
     DEFAULT_STATS,
@@ -15,10 +16,11 @@ import {
     type GameSettings,
     type UserStats,
 } from "@/lib/gameTypes";
+import { LANGUAGES, type Language, type GameMode } from "@/lib/languages";
 import { Button } from "@/components/ui/button";
 import { Settings as SettingsIcon } from "lucide-react";
 
-export type GameState = "welcome" | "playing" | "results";
+export type GameState = "welcome" | "mode-select" | "playing" | "results";
 
 export interface GameConfig {
     round: number;
@@ -47,6 +49,8 @@ export const AlphabetGame = () => {
     const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
     const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
     const [userName, setUserName] = useState("");
+    const [language, setLanguage] = useState<Language>("en");
+    const [gameMode, setGameMode] = useState<GameMode>("letters");
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [currentStreak, setCurrentStreak] = useState(0);
 
@@ -77,19 +81,25 @@ export const AlphabetGame = () => {
         }
     };
 
-    // Generate random letter
+    // Generate random letter based on current language
     const generateNewLetter = () => {
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        const randomLetter = letters[Math.floor(Math.random() * letters.length)];
+        const alphabet = LANGUAGES[language].alphabet;
+        const randomLetter = alphabet[Math.floor(Math.random() * alphabet.length)];
         setCurrentLetter(randomLetter);
         setSelectedLetter(null);
         setIsCorrect(null);
         return randomLetter;
     };
 
-    // Start game
-    const startGame = (name: string) => {
+    // Handle name submission - go to mode select
+    const handleNameSubmit = (name: string) => {
         setUserName(name);
+        setGameState("mode-select");
+    };
+
+    // Start game with selected mode
+    const startGame = (mode: GameMode) => {
+        setGameMode(mode);
         setConfig(INITIAL_CONFIG);
         setGameState("playing");
         setCurrentStreak(0);

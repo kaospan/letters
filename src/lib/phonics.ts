@@ -3,6 +3,9 @@
  * Helps ESL learners understand letter pronunciation
  */
 
+import { HEBREW_PHONICS_DATA } from "./hebrewPhonics";
+import type { Language } from "./languages";
+
 export type PhonicsMode = "letter-name" | "letter-sound";
 
 export interface LetterPhonics {
@@ -248,8 +251,16 @@ export const getLetterToSpeak = (
 /**
  * Get phonics information for a letter
  */
-export const getLetterPhonics = (letter: string): LetterPhonics | null => {
-  return PHONICS_DATA[letter.toUpperCase()] || null;
+export const getLetterPhonics = (letter: string, language: Language = "en"): LetterPhonics | null => {
+  const data = language === "he" ? HEBREW_PHONICS_DATA : PHONICS_DATA;
+  return data[letter.toUpperCase()] || data[letter] || null;
+};
+
+/**
+ * Get phonics data for the specified language
+ */
+export const getPhonicsData = (language: Language = "en"): Record<string, LetterPhonics> => {
+  return language === "he" ? HEBREW_PHONICS_DATA : PHONICS_DATA;
 };
 
 /**
